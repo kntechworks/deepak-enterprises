@@ -1,0 +1,49 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() {
+      return request.auth != null;
+    }
+
+    match /categories/{id} {
+      allow read: if true;
+      allow write: if signedIn();
+    }
+
+    match /products/{id} {
+      allow read: if true;
+      allow write: if signedIn();
+    }
+
+    match /settings/{id} {
+      allow read: if true;
+      allow write: if signedIn();
+    }
+
+    match /enquiries/{id} {
+      allow read, update, delete: if signedIn();
+      allow create: if request.resource.data.keys().hasOnly([
+          "name",
+          "phone",
+          "message",
+          "productId",
+          "productName",
+          "status",
+          "createdAt"
+        ])
+        && request.resource.data.name is string
+        && request.resource.data.name.size() > 0
+        && request.resource.data.name.size() < 100
+        && request.resource.data.phone is string
+        && request.resource.data.phone.size() > 7
+        && request.resource.data.phone.size() < 24
+        && request.resource.data.message is string
+        && request.resource.data.message.size() > 0
+        && request.resource.data.message.size() < 1200
+        && request.resource.data.productId is string
+        && request.resource.data.productName is string
+        && request.resource.data.status == "new"
+        && request.resource.data.createdAt is number;
+    }
+  }
+}
