@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { Photo } from "@/components/photo";
 import { useCatalog } from "@/lib/catalog";
 import { departmentLabel } from "@/lib/format";
@@ -39,7 +40,9 @@ export function AboutView() {
             <ul className="mt-5 space-y-3">
               {group.categories.map((category) => (
                 <li key={category.id} className="border-b border-line pb-3 text-sm last:border-0">
-                  <span className="text-ink">{category.name}</span>
+                  <Link href={`/categories/${category.slug}`} className="text-ink hover:text-gold-deep">
+                    {category.name}
+                  </Link>
                   <span className="mt-1 block text-muted">{category.description}</span>
                 </li>
               ))}

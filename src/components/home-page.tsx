@@ -44,9 +44,20 @@ export function HomePage() {
                 WhatsApp the shop
               </a>
             </div>
-            <p className="mt-8 text-sm text-muted">
-              {settings.addressLine}, {settings.locality}, {settings.region} {settings.postalCode}
-            </p>
+            <dl className="mt-8 grid max-w-lg grid-cols-3 gap-3 border-t border-line pt-5 text-sm">
+              <div>
+                <dt className="text-[11px] uppercase tracking-[0.16em] text-gold-deep">Visit</dt>
+                <dd className="mt-1 text-ink">{settings.locality}</dd>
+              </div>
+              <div>
+                <dt className="text-[11px] uppercase tracking-[0.16em] text-gold-deep">Floor</dt>
+                <dd className="mt-1 text-ink">Both departments</dd>
+              </div>
+              <div>
+                <dt className="text-[11px] uppercase tracking-[0.16em] text-gold-deep">Call</dt>
+                <dd className="mt-1 text-ink">{settings.phoneDisplay}</dd>
+              </div>
+            </dl>
           </div>
           <div className="lg:col-span-6">
             <div className="grid grid-cols-5 gap-3">
@@ -72,31 +83,37 @@ export function HomePage() {
         </div>
       </section>
 
-      <section className="border-b border-line">
-        <div className="mx-auto grid max-w-6xl md:grid-cols-2">
-          <Link href="/products?department=furniture" className="group border-b border-line px-5 py-10 md:border-b-0 md:border-r">
-            <p className="text-[11px] uppercase tracking-[0.22em] text-gold-deep">Department</p>
-            <h2 className="mt-3 text-5xl">Furniture</h2>
-            <p className="mt-3 max-w-md text-sm leading-6 text-muted">
-              {furniture.map((category) => category.name).join(", ") || "Seating, beds, dining, and storage."}
-            </p>
-            <span className="mt-6 inline-flex items-center gap-2 text-sm text-gold-deep">
-              See furniture
-              <ArrowRight size={15} className="transition group-hover:translate-x-0.5" />
+      <section className="mx-auto grid max-w-6xl gap-4 px-5 py-14 md:grid-cols-2">
+        {[
+          {
+            href: "/products?department=furniture",
+            label: "Furniture",
+            copy: furniture.map((category) => category.name).join(", ") || "Seating, beds, dining, and storage.",
+            image: furniture[0]?.image,
+            alt: "Furniture at Deepak Enterprises",
+          },
+          {
+            href: "/products?department=electronics",
+            label: "Electronics",
+            copy: electronics.map((category) => category.name).join(", ") || "Televisions, cooling, laundry, and kitchen appliances.",
+            image: electronics[0]?.image,
+            alt: "Electronics at Deepak Enterprises",
+          },
+        ].map((department) => (
+          <Link key={department.label} href={department.href} className="group relative block min-h-80 overflow-hidden bg-ink">
+            <Photo src={department.image} alt={department.alt} className="absolute inset-0 h-full w-full object-cover opacity-90 transition duration-700 motion-safe:group-hover:scale-105" />
+            <span className="absolute inset-0 bg-gradient-to-t from-ink via-ink/35 to-ink/10" />
+            <span className="relative flex min-h-80 flex-col justify-end p-6 text-paper">
+              <span className="text-[11px] uppercase tracking-[0.22em] text-gold-soft">Department</span>
+              <span className="mt-2 block font-display text-5xl">{department.label}</span>
+              <span className="mt-3 max-w-md text-sm leading-6 text-paper/80">{department.copy}</span>
+              <span className="mt-5 inline-flex items-center gap-2 text-sm text-gold-soft">
+                See {department.label.toLowerCase()}
+                <ArrowRight size={15} className="transition group-hover:translate-x-0.5" />
+              </span>
             </span>
           </Link>
-          <Link href="/products?department=electronics" className="group px-5 py-10">
-            <p className="text-[11px] uppercase tracking-[0.22em] text-gold-deep">Department</p>
-            <h2 className="mt-3 text-5xl">Electronics</h2>
-            <p className="mt-3 max-w-md text-sm leading-6 text-muted">
-              {electronics.map((category) => category.name).join(", ") || "Televisions, cooling, laundry, and kitchen appliances."}
-            </p>
-            <span className="mt-6 inline-flex items-center gap-2 text-sm text-gold-deep">
-              See electronics
-              <ArrowRight size={15} className="transition group-hover:translate-x-0.5" />
-            </span>
-          </Link>
-        </div>
+        ))}
       </section>
 
       <section className="mx-auto max-w-6xl px-5 py-16">
@@ -112,19 +129,22 @@ export function HomePage() {
         <div className="mt-8 grid grid-cols-2 gap-3 lg:grid-cols-3">
           {publishedCategories.map((category, index) => (
             <Link key={category.id} href={`/categories/${category.slug}`} className="group relative block overflow-hidden bg-ink">
-              <div className="aspect-[4/5]">
+              <div className="aspect-[5/4] sm:aspect-[4/5]">
                 <Photo
                   src={category.image}
                   alt={category.name}
                   className="h-full w-full object-cover opacity-90 transition duration-700 motion-safe:group-hover:scale-105"
                 />
               </div>
-              <div className="absolute inset-0 bg-gradient-to-t from-ink via-ink/15 to-transparent" />
+              <div className="absolute inset-0 bg-gradient-to-t from-ink via-ink/20 to-transparent" />
               <div className="absolute inset-x-0 bottom-0 p-4">
                 <p className="text-[11px] uppercase tracking-[0.18em] text-gold-soft">
                   {String(index + 1).padStart(2, "0")} · {departmentLabel(category.department)}
                 </p>
                 <h3 className="mt-1 text-3xl text-paper sm:text-4xl">{category.name}</h3>
+                <p className="mt-2 text-xs tracking-[0.14em] text-gold-soft uppercase">
+                  {publishedProducts.filter((product) => product.categoryId === category.id).length} pieces
+                </p>
               </div>
             </Link>
           ))}

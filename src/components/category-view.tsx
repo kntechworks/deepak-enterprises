@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useParams } from "next/navigation";
+import { Photo } from "@/components/photo";
 import { ProductGrid } from "@/components/product-card";
 import { useCatalog } from "@/lib/catalog";
 import { btnGold, departmentLabel } from "@/lib/format";
@@ -28,11 +29,19 @@ export function CategoryView() {
           Products
         </Link>
         <span className="px-2">/</span>
-        {departmentLabel(category.department)}
+        <Link href={`/products?department=${category.department}`} className="hover:text-ink">
+          {departmentLabel(category.department)}
+        </Link>
       </p>
-      <p className="mt-6 text-[11px] uppercase tracking-[0.22em] text-gold-deep">{departmentLabel(category.department)}</p>
-      <h1 className="mt-3 text-5xl sm:text-6xl">{category.name}</h1>
-      <p className="mt-4 max-w-2xl text-sm leading-6 text-muted">{category.description}</p>
+      <div className="relative mt-6 min-h-64 overflow-hidden border border-line bg-ink">
+        <Photo src={category.image} alt="" className="absolute inset-0 h-full w-full object-cover opacity-80" />
+        <div className="absolute inset-0 bg-gradient-to-r from-ink via-ink/70 to-ink/20" />
+        <div className="relative flex min-h-64 max-w-xl flex-col justify-end p-6 text-paper sm:p-8">
+          <p className="text-[11px] uppercase tracking-[0.22em] text-gold-soft">{departmentLabel(category.department)}</p>
+          <h1 className="mt-2 text-5xl text-paper sm:text-6xl">{category.name}</h1>
+          <p className="mt-3 text-sm leading-6 text-paper/80">{category.description}</p>
+        </div>
+      </div>
       <div className="mt-8">
         {products.length ? (
           <ProductGrid products={products} />
