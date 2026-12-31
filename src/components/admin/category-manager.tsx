@@ -2,6 +2,7 @@
 
 import { FormEvent, useState } from "react";
 import { Trash2 } from "lucide-react";
+import { Pagination, usePagination } from "@/components/admin/pagination";
 import { ImagePicker } from "@/components/admin/image-picker";
 import { useCatalog } from "@/lib/catalog";
 import { btnGhost, btnGold, departmentLabel, fieldClass, labelClass, slugify } from "@/lib/format";
@@ -25,6 +26,7 @@ export function CategoryManager() {
   const [slugTouched, setSlugTouched] = useState(false);
   const [message, setMessage] = useState("");
   const [pending, setPending] = useState(false);
+  const pager = usePagination(categories, 8);
 
   function edit(category: Category) {
     setDraft(category);
@@ -179,7 +181,7 @@ export function CategoryManager() {
           </button>
         </form>
         <div className="space-y-3">
-          {categories.map((category) => (
+          {pager.rows.map((category) => (
             <article key={category.id} className="border border-line bg-card p-4">
               <p className="text-[11px] uppercase tracking-[0.16em] text-gold-deep">{departmentLabel(category.department)}</p>
               <h2 className="mt-1 text-2xl">{category.name}</h2>
@@ -195,6 +197,7 @@ export function CategoryManager() {
               </div>
             </article>
           ))}
+          <Pagination {...pager} onPage={pager.setPage} label="categories" />
         </div>
       </div>
     </div>

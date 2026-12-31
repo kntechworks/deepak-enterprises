@@ -33,3 +33,13 @@ npx firebase-tools deploy --only firestore:rules,storage
 After that, the public site reads Firebase. Edit categories, products, and shop details in the admin. Messages from the contact form appear under Enquiries. Photos can be uploaded or pasted as links.
 
 Opening hours are left as “Call to confirm today's hours” because the shop did not provide them. Set the real hours under Shop details.
+
+## Domain and Google Search Console
+
+The canonical site is `https://deepakenterprise.in`. After the domain is registered and pointed at Vercel:
+
+1. Add `deepakenterprise.in` and `www.deepakenterprise.in` on the Vercel project.
+2. In Google Search Console, add a Domain property for `deepakenterprise.in`.
+3. Verify with the DNS TXT record, or set `NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION` to the HTML-tag token and redeploy.
+4. Submit `https://deepakenterprise.in/sitemap.xml`.
+5. Keep `/admin` out of the index. `robots.txt` already disallows it.

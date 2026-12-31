@@ -1,27 +1,14 @@
+import { JsonLd } from "@/components/json-ld";
 import { MobileBar, SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
-import { DEFAULT_SETTINGS } from "@/lib/seed";
+import { publishedCatalog } from "@/lib/catalog-server";
+import { storeJsonLd, websiteJsonLd } from "@/lib/schema";
 
-const jsonLd = {
-  "@context": "https://schema.org",
-  "@type": "Store",
-  name: "Deepak Enterprises",
-  description: "Furniture and electronics store in Saila Khurd, Punjab.",
-  telephone: DEFAULT_SETTINGS.phoneTel,
-  address: {
-    "@type": "PostalAddress",
-    streetAddress: DEFAULT_SETTINGS.addressLine,
-    addressLocality: DEFAULT_SETTINGS.locality,
-    addressRegion: DEFAULT_SETTINGS.region,
-    postalCode: DEFAULT_SETTINGS.postalCode,
-    addressCountry: "IN",
-  },
-};
-
-export default function SiteLayout({ children }: { children: React.ReactNode }) {
+export default async function SiteLayout({ children }: { children: React.ReactNode }) {
+  const { settings } = await publishedCatalog();
   return (
     <>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+      <JsonLd data={[storeJsonLd(settings), websiteJsonLd()]} />
       <a href="#content" className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:bg-card focus:px-3 focus:py-2">
         Skip to content
       </a>

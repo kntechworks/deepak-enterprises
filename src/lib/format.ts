@@ -22,9 +22,43 @@ export function formatInr(value: number) {
   }).format(value);
 }
 
+export function isGuideNote(note?: string) {
+  if (!note) return true;
+  return /indicative|guide|approx/i.test(note);
+}
+
+export function priceAmount(price: number | null) {
+  return price == null ? "Price on request" : formatInr(price);
+}
+
+export function priceCaption(note?: string) {
+  if (isGuideNote(note)) return "Guide price in INR";
+  return note || "Guide price in INR";
+}
+
 export function priceLabel(price: number | null, note?: string) {
-  const amount = price == null ? "Ask for the price" : formatInr(price);
-  return note ? `${note} · ${amount}` : amount;
+  const amount = priceAmount(price);
+  if (!note || isGuideNote(note)) return amount;
+  return `${note} · ${amount}`;
+}
+
+export function displayPhone(display: string, tel: string) {
+  const digits = `${tel} ${display}`.replace(/\D/g, "");
+  const local =
+    digits.length >= 12 && digits.startsWith("91")
+      ? digits.slice(-10)
+      : digits.length === 11 && digits.startsWith("0")
+        ? digits.slice(1)
+        : digits.length === 10
+          ? digits
+          : "";
+  if (local.length === 10) return `+91 ${local.slice(0, 5)} ${local.slice(5)}`;
+  const trimmed = display.trim();
+  return trimmed.startsWith("+") ? trimmed : trimmed;
+}
+
+export function streetLine(line: string) {
+  return line.replace(/\s+hsp\b/i, "").replace(/\s+/g, " ").trim();
 }
 
 export function departmentLabel(department: Department) {
@@ -32,9 +66,9 @@ export function departmentLabel(department: Department) {
 }
 
 export function fullAddress(settings: Pick<StoreSettings, "addressLine" | "locality" | "region" | "postalCode">) {
-  return [settings.addressLine, settings.locality, `${settings.region} ${settings.postalCode}`.trim()]
-    .filter(Boolean)
-    .join(", ");
+  const place = [streetLine(settings.addressLine), settings.locality, settings.region].filter(Boolean).join(", ");
+  if (settings.postalCode) return `${place} ${settings.postalCode}, India`;
+  return `${place}, India`;
 }
 
 export function toWhatsAppNumber(phone: string) {
@@ -57,12 +91,18 @@ export function mapsEmbed(query: string) {
 }
 
 export const btnGold =
-  "inline-flex items-center justify-center gap-2 bg-gold px-5 py-3 text-sm font-medium text-paper transition hover:bg-gold-deep disabled:cursor-not-allowed disabled:opacity-50";
+  "inline-flex items-center justify-center gap-2 bg-gold px-5 py-3 text-sm font-medium text-paper shadow-[0_12px_24px_-16px_rgba(122,88,34,0.9)] transition hover:bg-gold-deep disabled:cursor-not-allowed disabled:opacity-50";
 
 export const btnGhost =
-  "inline-flex items-center justify-center gap-2 border border-gold/50 bg-transparent px-5 py-3 text-sm font-medium text-gold-deep transition hover:border-gold hover:bg-gold-soft/50";
+  "inline-flex items-center justify-center gap-2 border border-gold/50 bg-card/70 px-5 py-3 text-sm font-medium text-gold-deep transition hover:border-gold hover:bg-gold-soft/50";
+
+export const btnPaper =
+  "inline-flex items-center justify-center gap-2 bg-paper px-5 py-3 text-sm font-medium text-ink shadow-[0_12px_24px_-18px_rgba(26,21,16,0.7)] transition hover:bg-gold-soft";
+
+export const btnLine =
+  "inline-flex items-center justify-center gap-2 border border-paper/45 bg-white/5 px-5 py-3 text-sm font-medium text-paper transition hover:border-paper hover:bg-white/10";
 
 export const fieldClass =
-  "w-full border border-line bg-paper px-3 py-3 text-sm text-ink outline-none transition placeholder:text-muted/70 focus:border-gold";
+  "w-full border border-line bg-paper px-3 py-3 text-sm text-ink outline-none transition placeholder:text-muted/70 focus:border-gold focus:bg-card";
 
 export const labelClass = "mb-1.5 block text-xs uppercase tracking-[0.16em] text-muted";

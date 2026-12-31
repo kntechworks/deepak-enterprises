@@ -26,8 +26,8 @@ export function EnquiryForm({
       setError("Add your name.");
       return;
     }
-    if (digits.length < 10) {
-      setError("Add a phone number the shop can call.");
+    if (digits.length < 8) {
+      setError("Add a phone number with the country code.");
       return;
     }
     if (message.trim().length < 4) {
@@ -64,11 +64,11 @@ export function EnquiryForm({
 
   if (status === "sent" || status === "whatsapp") {
     return (
-      <div className="border border-line bg-card p-6">
+      <div className="border-t-4 border-gold bg-card p-6 shadow-[0_18px_40px_-30px_rgba(26,21,16,0.5)] ring-1 ring-line">
         <p className="font-display text-4xl text-ink">{status === "sent" ? "Message sent." : "WhatsApp is open."}</p>
         <p className="mt-3 text-sm leading-6 text-muted">
           {status === "sent"
-            ? "The shop can read this in the admin panel. For a faster reply, WhatsApp is still the better path."
+            ? "The shop has your message. For a faster reply, send it on WhatsApp as well."
             : "Your note is ready in WhatsApp. Send it from there so the shop receives it."}
         </p>
         <a
@@ -89,20 +89,20 @@ export function EnquiryForm({
         event.preventDefault();
         void onSubmit(event);
       }}
-      className="border border-line bg-card p-6"
+      className="border-t-4 border-gold bg-card p-6 shadow-[0_18px_40px_-30px_rgba(26,21,16,0.5)] ring-1 ring-line"
     >
-      <p className="text-[11px] uppercase tracking-[0.18em] text-gold-deep">Ask the shop</p>
+      <p className="text-[11px] uppercase tracking-[0.18em] text-gold-deep">Enquire</p>
       <h2 className="mt-2 text-4xl text-ink">{product ? `Ask about ${product.name}` : "Send a message"}</h2>
       <p className="mt-3 text-sm leading-6 text-muted">
-        Leave a number and the shop can call you back. Prices and stock are confirmed on the phone or in the store.
+        Leave your name, a number with the country code, and the piece you want. If you are outside India, WhatsApp is the surest way to reach the shop.
       </p>
       <label className="mt-6 block">
         <span className={labelClass}>Name</span>
         <input className={fieldClass} value={name} onChange={(event) => setName(event.target.value)} autoComplete="name" />
       </label>
       <label className="mt-4 block">
-        <span className={labelClass}>Phone</span>
-        <input className={fieldClass} value={phone} onChange={(event) => setPhone(event.target.value)} inputMode="tel" autoComplete="tel" />
+        <span className={labelClass}>Phone, with country code</span>
+        <input className={fieldClass} value={phone} onChange={(event) => setPhone(event.target.value)} inputMode="tel" autoComplete="tel" placeholder="+91 …" />
       </label>
       <label className="mt-4 block">
         <span className={labelClass}>Message</span>

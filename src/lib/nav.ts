@@ -1,8 +1,8 @@
 export const NAV = [
   { href: "/", label: "Home" },
-  { href: "/products", label: "Products" },
+  { href: "/products", label: "Catalogue" },
   { href: "/about", label: "About" },
-  { href: "/contact", label: "Visit" },
+  { href: "/contact", label: "Contact" },
 ] as const;
 
 export function navActive(pathname: string, href: string) {

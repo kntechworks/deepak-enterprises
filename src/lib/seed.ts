@@ -4,23 +4,23 @@ const shot = (id: string) =>
   `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=1600&q=80`;
 
 export const DEFAULT_SETTINGS: StoreSettings = {
-  heroEyebrow: "Saila Khurd, Punjab",
-  heroTitle: "Furniture for the rooms.",
-  heroAccent: "Electronics for the rest.",
+  heroEyebrow: "Saila Khurd, Punjab, India",
+  heroTitle: "Furniture and electronics,",
+  heroAccent: "in one catalogue.",
   heroLede:
-    "Deepak Enterprises keeps both on Main Market. Sofas, beds, and dining sit alongside televisions, refrigerators, and home appliances, so a house can be sorted in one visit.",
-  aboutTitle: "A Main Market shop for the house.",
+    "Sofas, beds, dining, storage, televisions, refrigerators, and home appliances from Deepak Enterprises. Look through the pieces from anywhere. Prices are a guide in Indian rupees, and the shop confirms the current figure on WhatsApp.",
+  aboutTitle: "The shop behind this catalogue.",
   aboutBody:
-    "Deepak Enterprises is a furniture and electronics store on Main Market in Saila Khurd, Hoshiarpur, Punjab.\n\nThe floor carries seating, beds, dining, and storage, along with televisions, refrigerators, washing machines, air conditioners, fans, and smaller kitchen appliances.\n\nStock and prices move. Call or WhatsApp before you come if you are looking for a particular piece, or walk in and see what is on display.",
-  phoneDisplay: "098726 04473",
+    "Deepak Enterprises is a furniture and electronics shop on Main Market in Saila Khurd, Hoshiarpur, Punjab, India.\n\nThe catalogue covers seating, beds, dining, and storage, together with televisions, refrigerators, washing machines, air conditioners, fans, and kitchen appliances.\n\nPrices are shown in Indian rupees as a guide. Stock changes. If you are reading this from outside India, open the piece and send a WhatsApp message with its name. The shop will confirm the price and whether it is available.",
+  phoneDisplay: "+91 98726 04473",
   phoneTel: "+919872604473",
   whatsapp: "919872604473",
-  addressLine: "Main Market Hsp",
+  addressLine: "Main Market",
   locality: "Saila Khurd",
   region: "Punjab",
   postalCode: "144529",
-  hours: "Call to confirm today's hours",
-  mapQuery: "Deepak Enterprises Main Market Saila Khurd Punjab 144529",
+  hours: "Ask for today's hours",
+  mapQuery: "Deepak Enterprises Main Market Saila Khurd Punjab 144529 India",
   catalogLive: false,
 };
 
@@ -124,7 +124,7 @@ function item(
   return {
     slug: partial.id,
     brand: partial.brand ?? "",
-    priceNote: "Indicative",
+    priceNote: "Guide price",
     featured: partial.featured ?? false,
     published: true,
     inStock: true,
@@ -141,7 +141,7 @@ export const STARTER_PRODUCTS: Product[] = [
     categoryId: "sofas",
     summary: "A cushioned three-seater for the living room.",
     description:
-      "A straightforward three-seater with a cushioned seat and back. Ask which fabric colours are in the shop before you travel.",
+      "A cushioned three-seater for the living room. Fabric colour depends on what is in stock. Message the shop with this piece and they will confirm the cloth and the current price.",
     price: 18500,
     images: [shot("1555041469-a586c61ea9bc"), shot("1484101403633-562f891dc89a")],
     specs: [
@@ -156,7 +156,7 @@ export const STARTER_PRODUCTS: Product[] = [
     name: "Wooden settee",
     categoryId: "sofas",
     summary: "A wooden settee with loose cushions.",
-    description: "A wooden frame settee for a smaller room or a veranda. Cushion covers can be checked in the shop.",
+    description: "A wooden frame settee with loose cushions, suited to a smaller room. Ask which cushion covers are with it.",
     price: 12500,
     images: [shot("1567538096630-e0c55bd6374c")],
     specs: [
@@ -170,7 +170,7 @@ export const STARTER_PRODUCTS: Product[] = [
     name: "Queen storage bed",
     categoryId: "beds",
     summary: "A queen bed with hydraulic storage.",
-    description: "A queen-size bed with a lifting storage base. Mattress is separate unless the shop pairs one with it.",
+    description: "A queen-size bed with a hydraulic storage base. The mattress is separate unless the shop pairs one with the frame.",
     price: 24000,
     images: [shot("1616594039964-ae9021a400a0"), shot("1505693416388-ac5ce068fe85")],
     specs: [
@@ -185,7 +185,7 @@ export const STARTER_PRODUCTS: Product[] = [
     name: "Single metal bed",
     categoryId: "beds",
     summary: "A single metal bed for a spare room.",
-    description: "A simple single metal bed. Useful for a child's room or a guest cot. Ask about the mattress separately.",
+    description: "A single metal bed for a spare room or a guest. The mattress is listed separately.",
     price: 9500,
     images: [shot("1505693314120-0d443867891c")],
     specs: [
@@ -199,7 +199,7 @@ export const STARTER_PRODUCTS: Product[] = [
     name: "Six-seater dining set",
     categoryId: "dining",
     summary: "A table with six chairs.",
-    description: "A family dining set with a table and six chairs. Finish and timber vary with what is on the floor.",
+    description: "A dining table with six chairs. Finish and timber follow the set currently in the catalogue.",
     price: 28000,
     images: [shot("1617806118233-18e1de247200"), shot("1600210492493-0946911123ea")],
     specs: [
@@ -214,7 +214,7 @@ export const STARTER_PRODUCTS: Product[] = [
     name: "Four-seater dining table",
     categoryId: "dining",
     summary: "A compact table with four chairs.",
-    description: "A smaller dining set for a tight room. Confirm the tabletop size in the shop so it fits the space.",
+    description: "A compact dining table with four chairs. Ask for the tabletop size if the room is tight.",
     price: 16500,
     images: [shot("1615066390971-03e4e1c36ddf")],
     specs: [
@@ -228,7 +228,7 @@ export const STARTER_PRODUCTS: Product[] = [
     name: "Two-door wardrobe",
     categoryId: "storage",
     summary: "A two-door wardrobe with hanging space.",
-    description: "A two-door wardrobe with a hanging rail and shelves. Measure the wall before you order a larger size.",
+    description: "A two-door wardrobe with a hanging rail and shelves. Ask for the width and height before choosing a larger size.",
     price: 21000,
     images: [shot("1558997519-83ea9252edf8")],
     specs: [
@@ -253,7 +253,7 @@ export const STARTER_PRODUCTS: Product[] = [
     name: "43-inch smart television",
     categoryId: "televisions",
     summary: "A 43-inch smart TV for a smaller room.",
-    description: "A 43-inch smart television. The brand on the floor changes, so ask what is in stock and what warranty comes with it.",
+    description: "A 43-inch smart television for a smaller room. The brand in stock can change, so ask which model and warranty are current.",
     price: 26000,
     images: [shot("1593784991095-a205069470b6")],
     specs: [
@@ -267,7 +267,7 @@ export const STARTER_PRODUCTS: Product[] = [
     name: "55-inch smart television",
     categoryId: "televisions",
     summary: "A 55-inch smart TV for the living room.",
-    description: "A larger smart television for the main room. Confirm the current model, wall-mount option, and warranty at the counter.",
+    description: "A 55-inch smart television for the living room. Ask for the current model, whether a wall mount is available, and the warranty.",
     price: 42000,
     images: [shot("1593359677879-a4bb92f829d1"), shot("1461151304267-38535e780c79")],
     specs: [
@@ -282,7 +282,7 @@ export const STARTER_PRODUCTS: Product[] = [
     name: "Double-door refrigerator",
     categoryId: "refrigeration",
     summary: "A double-door fridge for a family kitchen.",
-    description: "A double-door refrigerator. Capacity and brand depend on the piece in stock. Ask about delivery inside Saila Khurd.",
+    description: "A double-door refrigerator for a family kitchen. Capacity and brand follow the piece in stock. Ask the shop about delivery.",
     price: 28500,
     images: [shot("1571175443880-49e1d25b2bc5")],
     specs: [
@@ -308,7 +308,7 @@ export const STARTER_PRODUCTS: Product[] = [
     name: "Semi-automatic washing machine",
     categoryId: "laundry",
     summary: "A twin-tub semi-automatic washer.",
-    description: "A semi-automatic washing machine. A practical pick where water pressure is uneven. Confirm the load size in the shop.",
+    description: "A twin-tub semi-automatic washing machine. Ask for the load size of the model in stock.",
     price: 14500,
     images: [shot("1610557892470-55d9e80c0bce")],
     specs: [{ label: "Type", value: "Semi-automatic" }],
@@ -319,7 +319,7 @@ export const STARTER_PRODUCTS: Product[] = [
     name: "Front-load washing machine",
     categoryId: "laundry",
     summary: "A front-load machine for daily wash.",
-    description: "A front-load washing machine. Ask about the capacity, the current brand, and whether installation is included.",
+    description: "A front-load washing machine for daily wash. Ask for the capacity, the brand, and whether installation is included.",
     price: 32000,
     images: [shot("1626806787461-102c1bfaaea1")],
     specs: [{ label: "Type", value: "Front load" }],
@@ -330,7 +330,7 @@ export const STARTER_PRODUCTS: Product[] = [
     name: "1.5 ton split air conditioner",
     categoryId: "cooling",
     summary: "A split AC for a bedroom.",
-    description: "A 1.5 ton split air conditioner. Installation, copper piping, and the outdoor unit placement are worth confirming before you buy.",
+    description: "A 1.5 ton split air conditioner for a bedroom. Ask about installation, the copper piping, and where the outdoor unit can sit.",
     price: 36000,
     images: [shot("1595526114035-0d45ed16cfbf")],
     specs: [
@@ -345,7 +345,7 @@ export const STARTER_PRODUCTS: Product[] = [
     name: "Ceiling fan",
     categoryId: "cooling",
     summary: "A ceiling fan for a bedroom or hall.",
-    description: "A ceiling fan for everyday use. Sweep size and the finish on the floor can change, so ask what is in stock.",
+    description: "A ceiling fan for a bedroom or hall. Sweep size and finish follow what is in stock.",
     price: 2800,
     images: [
       "https://upload.wikimedia.org/wikipedia/commons/thumb/8/85/Ceiling_Fan_Mid-Spin.jpg/960px-Ceiling_Fan_Mid-Spin.jpg",

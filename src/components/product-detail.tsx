@@ -8,7 +8,7 @@ import { EnquiryForm } from "@/components/enquiry-form";
 import { Photo } from "@/components/photo";
 import { ProductGrid } from "@/components/product-card";
 import { useCatalog } from "@/lib/catalog";
-import { btnGhost, btnGold, departmentLabel, priceLabel, whatsappHref } from "@/lib/format";
+import { btnGhost, btnGold, departmentLabel, displayPhone, fullAddress, priceAmount, priceCaption, whatsappHref } from "@/lib/format";
 
 export function ProductDetail() {
   const params = useParams<{ slug: string }>();
@@ -16,6 +16,7 @@ export function ProductDetail() {
   const product = publishedProducts.find((item) => item.slug === params.slug);
   const category = publishedCategories.find((item) => item.id === product?.categoryId) ?? categories.find((item) => item.id === product?.categoryId);
   const [active, setActive] = useState(0);
+  const phone = displayPhone(settings.phoneDisplay, settings.phoneTel);
 
   useEffect(() => {
     setActive(0);
@@ -25,9 +26,9 @@ export function ProductDetail() {
   if (!product) {
     return (
       <div className="mx-auto max-w-6xl px-5 py-24">
-        <h1 className="text-5xl">This product is not on the site.</h1>
+        <h1 className="text-5xl">This piece is not in the catalogue.</h1>
         <Link href="/products" className={`${btnGold} mt-8`}>
-          Browse products
+          Back to the catalogue
         </Link>
       </div>
     );
@@ -35,13 +36,13 @@ export function ProductDetail() {
 
   const related = publishedProducts.filter((item) => item.categoryId === product.categoryId && item.id !== product.id).slice(0, 3);
   const image = product.images[active] ?? product.images[0];
-  const ask = `Hello Deepak Enterprises, is the ${product.name} available, and what is the current price?`;
+  const ask = `Hello Deepak Enterprises, I would like the current price and availability for the ${product.name}.`;
 
   return (
     <div className="mx-auto max-w-6xl px-5 py-12">
       <p className="text-sm text-muted">
         <Link href="/products" className="hover:text-ink">
-          Products
+          Catalogue
         </Link>
         {category ? (
           <>
@@ -53,8 +54,8 @@ export function ProductDetail() {
         ) : null}
       </p>
       <div className="mt-6 grid gap-10 lg:grid-cols-12">
-        <div className="lg:col-span-7">
-          <div className="border border-gold/40 bg-card p-2">
+        <div className="order-2 lg:order-1 lg:col-span-7">
+          <div className="bg-card p-2 shadow-[0_22px_44px_-30px_rgba(26,21,16,0.55)] ring-1 ring-gold/35">
             <div className="aspect-[4/5] overflow-hidden bg-gold-soft sm:aspect-[5/4]">
               <Photo src={image} alt={product.name} priority className="h-full w-full object-cover" />
             </div>
@@ -74,18 +75,19 @@ export function ProductDetail() {
               ))}
             </div>
           ) : null}
+          <p className="mt-8 text-base leading-7 text-ink/80">{product.description}</p>
         </div>
-        <div className="lg:col-span-5">
+        <div className="order-1 lg:order-2 lg:col-span-5 lg:sticky lg:top-28 lg:self-start">
           <p className="text-[11px] uppercase tracking-[0.2em] text-gold-deep">
-            {category ? `${departmentLabel(category.department)} · ${category.name}` : "Catalog"}
+            {category ? `${departmentLabel(category.department)} · ${category.name}` : "Catalogue"}
           </p>
           <h1 className="mt-3 text-5xl leading-[0.95]">{product.name}</h1>
           {product.brand ? <p className="mt-3 text-sm text-muted">{product.brand}</p> : null}
-          <p className="mt-5 text-2xl text-ink">{priceLabel(product.price, product.priceNote)}</p>
-          <p className="mt-2 text-sm leading-6 text-muted">
-            {product.inStock ? "Listed as in the catalog." : "Call to check whether this is in the shop."} Confirm the price before you travel.
+          <p className="mt-5 font-display text-4xl tabular-nums text-ink">{priceAmount(product.price)}</p>
+          <p className="mt-1 text-[11px] uppercase tracking-[0.16em] text-muted">{priceCaption(product.priceNote)}</p>
+          <p className="mt-4 text-sm leading-6 text-muted">
+            {product.inStock ? "Listed in the catalogue." : "Ask whether this piece is in stock."} The shop confirms the price in Indian rupees before you decide.
           </p>
-          <p className="mt-5 text-base leading-7 text-ink/80">{product.description}</p>
           <div className="mt-6 flex flex-wrap gap-3">
             <a href={whatsappHref(settings.whatsapp, ask)} className={btnGold} target="_blank" rel="noreferrer">
               <MessageCircle size={16} />
@@ -93,7 +95,7 @@ export function ProductDetail() {
             </a>
             <a href={`tel:${settings.phoneTel}`} className={btnGhost}>
               <Phone size={16} />
-              Call
+              {phone}
             </a>
           </div>
           {product.specs.length ? (
@@ -110,11 +112,11 @@ export function ProductDetail() {
       </div>
       <div className="mt-12 grid gap-8 lg:grid-cols-2">
         <EnquiryForm product={{ id: product.id, name: product.name }} />
-        <div className="border border-line bg-paper p-6">
-          <p className="text-[11px] uppercase tracking-[0.18em] text-gold-deep">Before you come</p>
-          <h2 className="mt-2 text-4xl">Ask, then visit</h2>
+        <div className="bg-paper p-6 shadow-[0_18px_40px_-30px_rgba(26,21,16,0.45)] ring-1 ring-line">
+          <p className="text-[11px] uppercase tracking-[0.18em] text-gold-deep">From outside India</p>
+          <h2 className="mt-2 text-4xl">Forward this page</h2>
           <p className="mt-4 text-sm leading-7 text-muted">
-            Deepak Enterprises is at {settings.addressLine}, {settings.locality}. {settings.hours}. The piece on this page is a catalog listing, and the shop can tell you what is actually on the floor today.
+            Send this link with the name of the piece. Deepak Enterprises is at {fullAddress(settings)}. WhatsApp is the surest way to get a reply. The shop will confirm the price and whether the piece is available.
           </p>
         </div>
       </div>

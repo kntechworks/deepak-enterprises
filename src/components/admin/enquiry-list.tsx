@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { collection, onSnapshot, orderBy, query } from "firebase/firestore";
 import { MessageCircle, Phone } from "lucide-react";
+import { Pagination, usePagination } from "@/components/admin/pagination";
 import { useCatalog } from "@/lib/catalog";
 import { db, firebaseConfigured } from "@/lib/firebase";
 import { btnGhost, whatsappHref } from "@/lib/format";
@@ -14,6 +15,7 @@ export function EnquiryList() {
   const [rows, setRows] = useState<Enquiry[]>([]);
   const [ready, setReady] = useState(false);
   const [error, setError] = useState("");
+  const pager = usePagination(rows, 10);
 
   useEffect(() => {
     if (!firebaseConfigured()) return;
@@ -74,7 +76,7 @@ export function EnquiryList() {
       {!configured ? <p className="mt-4 text-sm text-gold-deep">Connect Firebase to collect form messages.</p> : null}
       {error ? <p className="mt-4 text-sm text-gold-deep">{error}</p> : null}
       <div className="mt-8 space-y-3">
-        {rows.map((enquiry) => (
+        {pager.rows.map((enquiry) => (
           <article key={enquiry.id} className="border border-line bg-card p-5">
             <div className="flex flex-wrap items-start justify-between gap-3">
               <div>
@@ -129,6 +131,7 @@ export function EnquiryList() {
           </p>
         ) : null}
       </div>
+      <Pagination {...pager} onPage={pager.setPage} label="messages" />
     </div>
   );
 }

@@ -209,7 +209,7 @@ export function ProductEditor() {
             </label>
             <label>
               <span className={labelClass}>Price note</span>
-              <input className={fieldClass} value={draft.priceNote} onChange={(event) => update({ priceNote: event.target.value })} placeholder="Indicative" />
+              <input className={fieldClass} value={draft.priceNote} onChange={(event) => update({ priceNote: event.target.value })} placeholder="Guide price" />
             </label>
             <label>
               <span className={labelClass}>Order</span>

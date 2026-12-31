@@ -36,10 +36,10 @@ function AdminShell({ children }: { children: React.ReactNode }) {
   }
 
   return (
-    <div className="min-h-screen bg-ivory md:grid md:grid-cols-[240px_1fr]">
-      <aside className="border-b border-line bg-paper md:min-h-screen md:border-b-0 md:border-r">
-        <div className="px-4 py-5">
-          <Logo />
+    <div className="min-h-screen bg-ivory md:grid md:grid-cols-[272px_1fr]">
+      <aside className="min-w-0 overflow-x-hidden border-b border-line bg-paper md:min-h-screen md:border-b-0 md:border-r">
+        <div className="min-w-0 px-4 py-5">
+          <Logo compact />
           <p className="mt-3 text-xs uppercase tracking-[0.16em] text-gold-deep">Shop admin</p>
         </div>
         <nav className="flex gap-2 overflow-x-auto px-3 pb-3 md:block md:space-y-1 md:px-3">

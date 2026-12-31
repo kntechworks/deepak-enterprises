@@ -42,7 +42,7 @@ export function LoginPanel() {
 
   return (
     <div className="mx-auto flex min-h-screen max-w-lg flex-col justify-center px-5 py-16">
-      <Logo />
+      <Logo compact />
       <h1 className="mt-8 text-5xl">Shop login</h1>
       <p className="mt-3 text-sm leading-6 text-muted">
         This is the private panel for Deepak Enterprises. The public site does not link here.

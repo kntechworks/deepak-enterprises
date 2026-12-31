@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useMemo, useState } from "react";
+import { Pagination, usePagination } from "@/components/admin/pagination";
 import { Photo } from "@/components/photo";
 import { useCatalog } from "@/lib/catalog";
 import { btnGold, fieldClass, priceLabel } from "@/lib/format";
@@ -13,6 +14,7 @@ export function ProductList() {
     const q = query.trim().toLowerCase();
     return products.filter((product) => !q || product.name.toLowerCase().includes(q) || product.slug.includes(q));
   }, [products, query]);
+  const pager = usePagination(rows, 10, query);
 
   return (
     <div>
@@ -32,7 +34,7 @@ export function ProductList() {
         className={`${fieldClass} mt-6 max-w-md`}
       />
       <div className="mt-6 divide-y divide-line border border-line bg-card">
-        {rows.map((product) => {
+        {pager.rows.map((product) => {
           const category = categories.find((item) => item.id === product.categoryId);
           return (
             <article key={product.id} className="grid gap-3 p-4 sm:grid-cols-[72px_1fr_auto] sm:items-center">
@@ -65,6 +67,7 @@ export function ProductList() {
         })}
         {!rows.length ? <p className="p-6 text-sm text-muted">No products match that search.</p> : null}
       </div>
+      <Pagination {...pager} onPage={pager.setPage} label="products" />
     </div>
   );
 }

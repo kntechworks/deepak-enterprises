@@ -1,15 +1,16 @@
 @import "tailwindcss";
 
 :root {
-  --ivory: #f3eee6;
+  --ivory: #f4efe6;
   --paper: #fbf7f1;
   --card: #fffdf9;
-  --ink: #1c1712;
-  --muted: #6f675e;
-  --line: #e4d9c8;
+  --ink: #1a1510;
+  --muted: #6d655c;
+  --line: #e3d6c3;
   --gold: #a6843d;
-  --gold-deep: #7c5a24;
+  --gold-deep: #7a5822;
   --gold-soft: #ead9b4;
+  --shadow: 0 18px 40px -28px rgba(26, 21, 16, 0.45);
 }
 
 @theme inline {
@@ -24,6 +25,7 @@
   --color-gold-soft: var(--gold-soft);
   --font-sans: var(--font-outfit);
   --font-display: var(--font-cormorant);
+  --shadow-card: var(--shadow);
 }
 
 html {
@@ -32,7 +34,8 @@ html {
 
 body {
   background:
-    radial-gradient(ellipse at top left, color-mix(in srgb, var(--gold) 10%, transparent), transparent 42%),
+    radial-gradient(1100px 480px at 8% -8%, rgba(234, 217, 180, 0.55), transparent 58%),
+    radial-gradient(900px 420px at 100% 0%, rgba(166, 132, 61, 0.1), transparent 52%),
     var(--ivory);
   color: var(--ink);
   font-family: var(--font-outfit), sans-serif;
@@ -44,6 +47,7 @@ h2,
 h3 {
   font-family: var(--font-cormorant), Georgia, serif;
   font-weight: 500;
+  letter-spacing: -0.02em;
 }
 
 ::selection {
@@ -56,8 +60,26 @@ h3 {
   outline-offset: 3px;
 }
 
+.eyebrow {
+  font-size: 11px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--gold-deep);
+}
+
+.surface {
+  background: var(--card);
+  box-shadow: var(--shadow);
+  outline: 1px solid color-mix(in srgb, var(--line) 85%, white);
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+
+  * {
+    transition: none !important;
+    animation: none !important;
   }
 }

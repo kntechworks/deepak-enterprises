@@ -3,9 +3,10 @@
 import { useEffect, useMemo, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import { Search } from "lucide-react";
+import { PageIntro } from "@/components/page-intro";
 import { ProductGrid } from "@/components/product-card";
 import { useCatalog } from "@/lib/catalog";
-import { cn, departmentLabel, fieldClass } from "@/lib/format";
+import { cn, departmentLabel, displayPhone, fieldClass, whatsappHref } from "@/lib/format";
 import type { Department } from "@/lib/types";
 
 type SortKey = "featured" | "price-asc" | "price-desc" | "name";
@@ -49,15 +50,18 @@ export function ProductsBrowser() {
     });
   }, [categoryId, department, publishedCategories, publishedProducts, query, sort]);
 
-  return (
-    <div className="mx-auto max-w-6xl px-5 py-12">
-      <p className="text-[11px] uppercase tracking-[0.22em] text-gold-deep">{settings.locality}</p>
-      <h1 className="mt-3 text-5xl sm:text-6xl">Products</h1>
-      <p className="mt-4 max-w-2xl text-sm leading-6 text-muted">
-        Furniture and electronics from Deepak Enterprises. Filter by department, then confirm price and stock with the shop.
-      </p>
+  const filtered = query.trim() || department !== "all" || categoryId !== "all";
+  const phone = displayPhone(settings.phoneDisplay, settings.phoneTel);
 
-      <div className="mt-8 flex flex-wrap gap-2">
+  return (
+    <>
+      <PageIntro
+        eyebrow={`${settings.locality}, ${settings.region}, India`}
+        title="Catalogue"
+        copy="Furniture and electronics from Deepak Enterprises. Prices are a guide in Indian rupees. Open a piece, then WhatsApp the shop to confirm it."
+      />
+    <div className="mx-auto max-w-6xl px-5 py-10">
+      <div className="flex gap-8 border-b border-line">
         {(["all", "furniture", "electronics"] as const).map((value) => (
           <button
             key={value}
@@ -67,8 +71,8 @@ export function ProductsBrowser() {
               setCategoryId("all");
             }}
             className={cn(
-              "border px-4 py-2 text-sm",
-              department === value ? "border-gold bg-gold text-paper" : "border-line bg-card text-ink",
+              "-mb-px border-b-2 pb-3 text-sm",
+              department === value ? "border-gold text-ink" : "border-transparent text-muted hover:text-ink",
             )}
           >
             {value === "all" ? "All" : departmentLabel(value)}
@@ -105,7 +109,7 @@ export function ProductsBrowser() {
           <input
             value={query}
             onChange={(event) => setQuery(event.target.value)}
-            placeholder="Search sofas, televisions, fans…"
+            placeholder="Search sofas, televisions, beds…"
             className={`${fieldClass} pl-10`}
           />
         </label>
@@ -117,19 +121,44 @@ export function ProductsBrowser() {
         </select>
       </div>
 
-      <p className="mt-6 text-sm text-muted">
-        {products.length} {products.length === 1 ? "product" : "products"}
-      </p>
+      <div className="mt-6 flex items-center justify-between gap-4 text-sm text-muted">
+        <p>
+          {products.length} {products.length === 1 ? "piece" : "pieces"}
+        </p>
+        {filtered ? (
+          <button
+            type="button"
+            className="text-gold-deep"
+            onClick={() => {
+              setQuery("");
+              setDepartment("all");
+              setCategoryId("all");
+              setSort("featured");
+            }}
+          >
+            Clear filters
+          </button>
+        ) : null}
+      </div>
       <div className="mt-4">
         {products.length ? (
           <ProductGrid products={products} />
         ) : (
           <div className="border border-dashed border-line bg-card px-6 py-16 text-center">
             <p className="font-display text-4xl">Nothing matches that.</p>
-            <p className="mt-3 text-sm text-muted">Clear the search, or call {settings.phoneDisplay} and ask the shop directly.</p>
+            <p className="mt-3 text-sm text-muted">Clear the filters, or WhatsApp {phone} and name the piece you need.</p>
+            <a
+              href={whatsappHref(settings.whatsapp, "Hello Deepak Enterprises, I am looking for a piece that I could not find in the catalogue.")}
+              className="mt-5 inline-block text-sm text-gold-deep"
+              target="_blank"
+              rel="noreferrer"
+            >
+              WhatsApp the shop
+            </a>
           </div>
         )}
       </div>
     </div>
+    </>
   );
 }
